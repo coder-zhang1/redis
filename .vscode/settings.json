@@ -1,0 +1,20 @@
+{
+  // 1. 禁用微软 C/C++ 插件的智能感知，避免冲突
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.path": "C:\\Program Files\\LLVM\\bin\\clangd.exe",
+  // 2. clangd 核心参数
+  "clangd.arguments": [
+    "--background-index",          // 后台建立索引，提升跳转速度
+    "--clang-tidy",                // 开启静态代码检查
+    "--header-insertion=never",    // 禁止自动插入头文件（防止误操作）
+    "--completion-style=detailed", // 补全时显示详细参数
+    // 关键：指定你的 g++ 路径，让 clangd 能够读取 g++ 的系统头文件
+    "--query-driver=D:\\MinGw\\mingw64\\bin\\g++.exe" 
+  ],
+
+  // 3. 备用编译标志（当没有编译数据库时生效）
+  "clangd.fallbackFlags": [
+    "-std=c++20",                  // 根据你的学习进度设置 C++ 标准
+    "--target=x86_64-w64-windows-gnu" // 指定目标平台为 Windows GNU
+  ]
+}
